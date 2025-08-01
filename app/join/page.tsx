@@ -48,7 +48,14 @@ export default function JoinPage() {
 
         setIsConnecting(true);
 
-        const peer = new Peer({ debug: 2 });
+        const peer = new Peer(undefined, {
+            host: "0.peerjs.com",
+            port: 443,
+            path: "/",
+            secure: true,
+            debug: 2
+        });
+
         peerRef.current = peer;
 
         peer.on("open", () => {
