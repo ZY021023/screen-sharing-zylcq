@@ -21,7 +21,20 @@ export default function HostPage() {
 
     useEffect(() => {
         try {
-            const newPeer = customRoomId ? new Peer(customRoomId) : new Peer();
+            const newPeer = customRoomId
+                ? new Peer(customRoomId, {
+                      host: "0.peerjs.com",
+                      port: 443,
+                      path: "/",
+                      secure: true
+                  })
+                : new Peer(undefined, {
+                      host: "0.peerjs.com",
+                      port: 443,
+                      path: "/",
+                      secure: true
+                  });
+
             setPeer(newPeer);
 
             newPeer.on("open", (id) => {
